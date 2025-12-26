@@ -1,16 +1,66 @@
-# React + Vite
+## Mobile Repair Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + Vite single-page application for managing a mobile repair shop.
 
-Currently, two official plugins are available:
+The app includes screens for:
+- Login
+- Dashboard
+- Technicians
+- Inventory / Spare Parts
+- Billing
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Built with:
+- React 19
+- React Router DOM
+- Tailwind CSS
+- Vite
 
-## React Compiler
+## Getting Started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Install dependencies:
 
-## Expanding the ESLint configuration
+```bash
+npm install
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Run the development server:
+
+```bash
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+```
+
+Preview the production build locally:
+
+```bash
+npm run preview
+```
+
+## Project Structure (target)
+
+- `src/`
+  - `pages/` – route-level pages (Dashboard, Login, Technicians, Inventory, Billing)
+  - `components/`
+    - `layout/` – shared layout components (Header, Footer, Sidenav)
+    - `common/` – reusable UI pieces (cards, tables, etc.)
+  - `assets/` – static assets
+  - `App.jsx` – root component with routing
+  - `main.jsx` – React entry point
+
+## Scripts
+
+- `npm run dev` – start dev server
+- `npm run build` – build for production
+- `npm run preview` – preview production build
+- `npm run lint` – run ESLint
+
+## Next Steps
+
+- Hook up real authentication instead of hard-coded credentials
+- Connect to a backend for technicians, inventory, customers, and billing data
+- Add role-based access control and audit logging

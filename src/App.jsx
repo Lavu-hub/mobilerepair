@@ -1,36 +1,103 @@
-import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Dashboard from "./dashboard";
-import Login from "./login";
-import Header from "./header";
-import Footer from "./footer";
-import Technicians from "./technicians";
-import Sidenav from "./sidenav";
-import Inventory from "./inventory";
-import BillingPage from "./billing";
-
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+import ForgotPassword from "./pages/ForgotPassword";
+import Dashboard from "./pages/Dashboard";
+import Jobcards from "./pages/Jobcards";
+import Mechanics from "./pages/Mechanics";
+import Inventory from "./pages/Inventory";
+import BillingPage from "./pages/Billing";
+import Header from "./components/layout/Header";
+import { AuthProvider } from "./auth/AuthContext";
 
 function App() {
   return (
     <Router>
-      <Header />
-      
-
-      {/* add top padding so content isn’t hidden behind fixed/sticky header */}
-      <div className="pt-16">
+      <AuthProvider>
         <Routes>
-          <Route path="/" element={<Login />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/technicians" element={<Technicians />} />
-            <Route path="/sidenav" element={<Sidenav />} />
-          <Route path="/inventory" element={<Inventory />} />
-          <Route path="/billing" element={<BillingPage />} />
-                
+          <Route
+            path="/"
+            element={
+              <>
+                <Header />
+                <Login />
+              </>
+            }
+          />
+          <Route
+            path="/login"
+            element={
+              <>
+                <Header />
+                <Login />
+              </>
+            }
+          />
+          <Route
+            path="/signup"
+            element={
+              <>
+                <Header />
+                <Signup />
+              </>
+            }
+          />
+          <Route
+            path="/forgot-password"
+            element={
+              <>
+                <Header />
+                <ForgotPassword />
+              </>
+            }
+          />
+          <Route
+            path="/dashboard"
+            element={
+              <>
+                <Header />
+                <Dashboard />
+              </>
+            }
+          />
+          <Route
+            path="/jobcards"
+            element={
+              <>
+                <Header />
+                <Jobcards />
+              </>
+            }
+          />
+          <Route
+            path="/mechanics"
+            element={
+              <>
+                <Header />
+                <Mechanics />
+              </>
+            }
+          />
+          <Route
+            path="/inventory"
+            element={
+              <>
+                <Header />
+                <Inventory />
+              </>
+            }
+          />
+          <Route
+            path="/billing"
+            element={
+              <>
+                <Header />
+                <BillingPage />
+              </>
+            }
+          />
         </Routes>
-      </div>
-
-      <Footer />
+      </AuthProvider>
     </Router>
   );
 }
